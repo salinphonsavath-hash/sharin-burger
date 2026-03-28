@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <title>SHARIN BURGER - MENU</title>
+</head>
+<body bgcolor="#f4f4f4">
+
+    <h1 align="center">🍔 SHARIN BURGER SHOP 🍟</h1>
+    <p align="center">ເລືອກເມນູ ແລະ ຈຳນວນທີ່ທ່ານຕ້ອງການ</p>
+    <hr width="50%">
+
+    <table align="center" border="0" cellpadding="10" cellspacing="10">
+        <tr>
+            <td align="center" bgcolor="white">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=200" width="200" height="150"><br>
+                <h3>1. Signature</h3>
+                <font color="orange"><b>55,000 ກີບ</b></font><br><br>
+                ຈຳນວນ: <input type="number" id="q1" value="0" min="0" style="width:50px">
+            </td>
+
+            <td align="center" bgcolor="white">
+                <img src="https://images.unsplash.com/photo-1525059696034-476775ad197c?q=80&w=200" width="200" height="150"><br>
+                <h3>2. Cheese Lava</h3>
+                <font color="orange"><b>48,000 ກີບ</b></font><br><br>
+                ຈຳນວນ: <input type="number" id="q2" value="0" min="0" style="width:50px">
+            </td>
+
+            <td align="center" bgcolor="white">
+                <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=200" width="200" height="150"><br>
+                <h3>3. Wagyu Beast</h3>
+                <font color="orange"><b>75,000 ກີບ</b></font><br><br>
+                ຈຳນວນ: <input type="number" id="q3" value="0" min="0" style="width:50px">
+            </td>
+        </tr>
+        <tr>
+            <td align="center" bgcolor="white">
+                <img src="https://images.unsplash.com/photo-1513185158878-8d8c196b8962?q=80&w=200" width="200" height="150"><br>
+                <h3>4. Crispy Zen</h3>
+                <font color="orange"><b>39,000 ກີບ</b></font><br><br>
+                ຈຳນວນ: <input type="number" id="q4" value="0" min="0" style="width:50px">
+            </td>
+
+            <td align="center" bgcolor="white">
+                <img src="https://images.unsplash.com/photo-1573016608244-7d5e69772a6c?q=80&w=200" width="200" height="150"><br>
+                <h3>5. Fries</h3>
+                <font color="orange"><b>25,000 ກີບ</b></font><br><br>
+                ຈຳນວນ: <input type="number" id="q5" value="0" min="0" style="width:50px">
+            </td>
+        </tr>
+    </table>
+
+    <p align="center">
+        <button onclick="goToCart()" style="padding: 15px 30px; background-color: gold; cursor: pointer;">
+            🛒 ໄປທີ່ຕະກ້າສິນຄ້າ ➔
+        </button>
+    </p>
+
+    <script>
+        function goToCart() {
+            localStorage.setItem('qty1', document.getElementById('q1').value);
+            localStorage.setItem('qty2', document.getElementById('q2').value);
+            localStorage.setItem('qty3', document.getElementById('q3').value);
+            localStorage.setItem('qty4', document.getElementById('q4').value);
+            localStorage.setItem('qty5', document.getElementById('q5').value);
+            window.location.href = "cart.html";
+        }
+    </script>
+
+</body>
+</html>

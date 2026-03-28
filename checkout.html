@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <title>ໃບບິນ - SHARIN BURGER</title>
+</head>
+<body bgcolor="#f4f4f4" style="font-family: monospace; padding: 20px;">
+
+    <div style="width: 350px; background: white; border: 1px dashed #000; margin: auto; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        
+        <h2 align="center">SHARIN BURGER</h2>
+        <p align="center" style="margin: 0;">ສາຂາ: ວຽງຈັນ (Vientiane)</p>
+        <p align="center">-------------------------------</p>
+        
+        <p align="center"><b>ບັດຄິວຂອງທ່ານ (Queue)</b></p>
+        <h1 align="center" id="qNum" style="font-size: 60px; margin: 10px; color: #d35400;">A-00</h1>
+        
+        <p align="center">-------------------------------</p>
+
+        <table width="100%" border="0" cellpadding="5" style="font-size: 14px;" id="orderList">
+            </table>
+
+        <p align="center">-------------------------------</p>
+        
+        <table width="100%">
+            <tr>
+                <td align="left"><b>ລວມທັງໝົດ:</b></td>
+                <td align="right"><b><span id="displayTotal">0</span> ກີບ</b></td>
+            </tr>
+        </table>
+
+        <p align="center">-------------------------------</p>
+        
+        <p align="center"><b>ສະແກນເພື່ອຊຳລະເງິນ (Scan to Pay)</b></p>
+    <div align="center">
+    <img src="Qr.jpg" width="200" height="200" style="border: 2px solid #000; padding: 5px;" alt="QR Code Payment">
+    
+        <p style="font-size: 14px;"><b>ທະນາຄານ: BCEL One / ບັນຊີ: SHARIN</b></p>
+    </div>
+
+        <p align="center">-------------------------------</p>
+        <p align="center" style="font-size: 12px;">
+            ວັນທີ: <span id="currentDate"></span><br>
+            ເວລາ: <span id="currentTime"></span>
+        </p>
+        
+        <p align="center">*** ຂອບໃຈທີ່ໃຊ້ບໍລິການ ***</p>
+        
+        <div align="center" style="margin-top: 20px;">
+            <button onclick="window.print()" style="padding: 10px 20px; cursor: pointer;">🖨️ ພິມໃບບິນ (Print)</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. ດຶງຂໍ້ມູນລາຍການອາຫານມາສະແດງ
+        const menuItems = [
+            { id: 'qty1', name: 'Sharin Signature', price: 55000 },
+            { id: 'qty2', name: 'Volcano Lava Cheese', price: 48000 },
+            { id: 'qty3', name: 'Midnight Wagyu Beast', price: 75000 },
+            { id: 'qty4', name: 'Golden Crispy Zen', price: 39000 },
+            { id: 'qty5', name: 'Monster Fries', price: 25000 }
+        ];
+
+        let listTable = document.getElementById('orderList');
+        let grandTotal = 0;
+
+        menuItems.forEach(item => {
+            let qty = parseInt(localStorage.getItem(item.id)) || 0;
+            if (qty > 0) {
+                let total = qty * item.price;
+                grandTotal += total;
+                
+                // ສ້າງແຖວລາຍການ
+                let row = `<tr>
+                    <td align="left">${item.name} x ${qty}</td>
+                    <td align="right">${total.toLocaleString()}</td>
+                </tr>`;
+                listTable.innerHTML += row;
+            }
+        });
+
+        // 2. ສະແດງຍອດລວມ
+        document.getElementById('displayTotal').innerText = grandTotal.toLocaleString();
+
+        // 3. ສຸ່ມເລກຄິວ
+        document.getElementById('qNum').innerText = "A-" + Math.floor(Math.random() * 100).toString().padStart(2, '0');
+
+        // 4. ສະແດງວັນທີ ແລະ ເວລາແທ້
+        let now = new Date();
+        document.getElementById('currentDate').innerText = now.toLocaleDateString();
+        document.getElementById('currentTime').innerText = now.toLocaleTimeString();
+    </script>
+
+</body>
+</html>

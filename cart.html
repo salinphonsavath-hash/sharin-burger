@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <title>CART - SHARIN BURGER</title>
+</head>
+<body bgcolor="#f9f9f9" style="font-family: sans-serif; padding: 20px;">
+
+    <h2 align="center">🛒 ຕະກ້າສິນຄ້າຂອງທ່ານ (Your Cart)</h2>
+    <p align="center">ກວດສອບ ແລະ ປັບປ່ຽນລາຍການກ່ອນຊຳລະເງິນ</p>
+
+    <table align="center" border="1" width="90%" cellpadding="10" cellspacing="0" bgcolor="white" id="cartTable">
+        <thead>
+            <tr bgcolor="#333" style="color: white;">
+                <th>ລາຍການ</th>
+                <th>ລາຄາ/ຊຸດ</th>
+                <th>ຈຳນວນ</th>
+                <th>ລາຄາລວມ</th>
+                <th>ຈັດການ</th>
+            </tr>
+        </thead>
+        <tbody id="cartBody">
+            </tbody>
+        <tfoot>
+            <tr bgcolor="#ffffcc">
+                <td colspan="3" align="right"><b>ລວມທັງໝົດ (Grand Total):</b></td>
+                <td align="right"><b><span id="grandTotal">0</span> ກີບ</b></td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <p align="center" style="margin-top: 30px;">
+        <a href="index.html"><button style="padding: 10px 20px; cursor: pointer;">⬅ ກັບຄືນໄປເລືອກຕື່ມ</button></a>
+        &nbsp;&nbsp;
+        <button onclick="confirmOrder()" style="padding: 15px 30px; background-color: #28a745; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 18px;">
+            ຢືນຢັນການສັ່ງຊື້ ➔
+        </button>
+    </p>
+
+    <script>
+        // ຂໍ້ມູນເມນູທັງໝົດ
+        const menuData = [
+            { id: 'qty1', name: 'Sharin Signature', price: 55000 },
+            { id: 'qty2', name: 'Volcano Lava Cheese', price: 48000 },
+            { id: 'qty3', name: 'Midnight Wagyu Beast', price: 75000 },
+            { id: 'qty4', name: 'Golden Crispy Zen', price: 39000 },
+            { id: 'qty5', name: 'Monster Fries', price: 25000 }
+        ];
+
+        function renderCart() {
+            const body = document.getElementById('cartBody');
+            body.innerHTML = ""; // ລ້າງຂໍ້ມູນເກົ່າອອກກ່ອນ
+            let grandTotal = 0;
+
+            menuData.forEach((item, index) => {
+                let qty = parseInt(localStorage.getItem(item.id)) || 0;
+
+                // ຖ້າຈຳນວນຫຼາຍກວ່າ 0 ໃຫ້ສະແດງແຖວນັ້ນ
+                if (qty > 0) {
+                    let total = qty * item.price;
+                    grandTotal += total;
+
+                    let row = `
+                        <tr id="row-${item.id}">
+                            <td><b>${item.name}</b></td>
+                            <td align="right">${item.price.toLocaleString()}</td>
+                            <td align="center">
+                                <button onclick="changeQty('${item.id}', -1, ${item.price})">-</button>
+                                <span style="margin: 0 10px; font-weight: bold;">${qty}</span>
+                                <button onclick="changeQty('${item.id}', 1, ${item.price})">+</button>
+                            </td>
+                            <td align="right"><span>${total.toLocaleString()}</span> ກີບ</td>
+                            <td align="center">
+                                <button onclick="removeItem('${item.id}')" style="background: none; border: none; cursor: pointer; font-size: 20px;" title="ລົບລາຍການ">🗑️</button>
+                            </td>
+                        </tr>
+                    `;
+                    body.innerHTML += row;
+                }
+            });
+
+            document.getElementById('grandTotal').innerText = grandTotal.toLocaleString();
+            localStorage.setItem('finalTotal', grandTotal); // ເກັບຍອດລວມໄວ້ໃຫ້ໜ້າ 3
+        }
+
+        function changeQty(id, amount, price) {
+            let currentQty = parseInt(localStorage.getItem(id)) || 0;
+            let newQty = currentQty + amount;
+            if (newQty > 0) {
+                localStorage.setItem(id, newQty);
+                renderCart();
+            } else {
+                removeItem(id); // ຖ້າກົດລົບຈົນຮອດ 0 ໃຫ້ລົບແຖວນັ້ນຖິ້ມເລີຍ
+            }
+        }
+
+        function removeItem(id) {
+            if (confirm("ທ່ານຕ້ອງການລົບລາຍການນີ້ອອກແມ່ນບໍ່?")) {
+                localStorage.setItem(id, 0); // ຕັ້ງຄ່າຈຳນວນເປັນ 0
+                renderCart(); // ແຕ້ມຕາຕະລາງໃໝ່
+            }
+        }
+
+        function confirmOrder() {
+            let total = parseInt(document.getElementById('grandTotal').innerText.replace(/,/g, ''));
+            if (total > 0) {
+                window.location.href = "checkout.html";
+            } else {
+                alert("ກະລຸນາເລືອກເມນູຢ່າງໜ້ອຍ 1 ລາຍການ");
+            }
+        }
+
+        // ເອີ້ນໃຊ້ຕອນເປີດໜ້າເວັບ
+        window.onload = renderCart;
+    </script>
+
+</body>
+</html>
